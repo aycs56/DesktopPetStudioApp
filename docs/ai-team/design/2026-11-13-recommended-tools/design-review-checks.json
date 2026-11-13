@@ -1,0 +1,64 @@
+[
+  {
+    "check": "Review controls and rendered flow",
+    "status": "pass"
+  },
+  {
+    "check": "Six widths × three languages: no horizontal overflow",
+    "status": "pass"
+  },
+  {
+    "check": "Canonical Atlas navigation-menu",
+    "title": "Navigation Menu｜導覽選單｜UI 元件百科",
+    "status": "opened"
+  },
+  {
+    "check": "Canonical Atlas carousel",
+    "title": "Carousel｜輪播｜UI 元件百科",
+    "status": "opened"
+  },
+  {
+    "check": "Shared behavior patterns rendered",
+    "status": "pass"
+  },
+  {
+    "check": "contrast",
+    "fg": "102b3a",
+    "bg": "ffffff",
+    "ratio": 14.69888020478211,
+    "minimum": 4.5,
+    "status": "pass"
+  },
+  {
+    "check": "contrast",
+    "fg": "496673",
+    "bg": "ffffff",
+    "ratio": 6.1199458466644625,
+    "minimum": 4.5,
+    "status": "pass"
+  },
+  {
+    "check": "contrast",
+    "fg": "08645e",
+    "bg": "e8f4f0",
+    "ratio": 6.220629300053344,
+    "minimum": 4.5,
+    "status": "pass"
+  },
+  {
+    "check": "contrast",
+    "fg": "496673",
+    "bg": "e8f4f0",
+    "ratio": 5.429175481740654,
+    "minimum": 4.5,
+    "status": "pass"
+  },
+  {
+    "check": "contrast",
+    "fg": "668b84",
+    "bg": "e8f4f0",
+    "ratio": 3.331970657936937,
+    "minimum": 3,
+    "status": "pass"
+  }
+]
