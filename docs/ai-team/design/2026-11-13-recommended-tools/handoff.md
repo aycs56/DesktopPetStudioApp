@@ -1,13 +1,13 @@
-# 推薦工具設計交接 v1.1
+# 推薦工具設計交接 v1.2
 
-狀態：使用者要求將 Header「推薦工具」放在「支援資訊」右方，已同步 v1.1；正式產品尚未整合，修訂版確認待取得。需求來源：`../../2026-11-13-recommended-tools-plan.md` v1.1。
+狀態：使用者已授權 v1.2 直接實作與發布，正式產品整合及本機驗收完成。需求來源：`../../2026-11-13-recommended-tools-plan.md` v1.2；後續 v1.1 檢查段落保留為歷史，以下 v1.2 授權與完工紀錄為準。
 
 ## 設計與素材
 
 - 正式網站基線：本網站 `index.html`、`assets/css/site.css`、`assets/js/site.js`，Git `0ad94aa`（網站 UI 與前一版相同）。沿用青綠／米白、Segoe UI／Microsoft JhengHei 字型及現有桌寵素材。
 - 審閱入口：`review.html`；完整首頁預覽：`index.html`；推薦區可重用片段：`components.html`；局部樣式及互動：`recommended-tools.css`、`recommended-tools.js`。所有設計頁 noindex；工程須將確認內容整合至正式共用檔案，不得讓產品依賴 docs 內原型。
 - 畫面：RT-S1 頁首選單（桌機與窄版展開／收合）；RT-S2 頁尾輪播（四站、播放／暫停、手動切換、三語、低動態／無 JS）。審閱頁提供可見流程與尺寸／語言切換。
-- 資產正式目標：`assets/images/recommended-tools/{ow2.svg,r6.svg,autokey.svg,game-translation.png}`；品牌圖示在 Header 32px、桌機卡片 80px、手機卡片 52px，object-fit:contain，不裁切。已下載原始網站圖示，現在設計使用，正式產品採用待確認。
+- 資產正式目標：`assets/images/recommended-tools/{ow2.svg,r6.svg,autokey.svg,game-translation.png}`；品牌圖示在 Header 32px、桌機卡片 80px、手機卡片 52px，object-fit:contain，不裁切。已下載原始網站圖示，設計及八個正式頁面均已採用。
 
 | 資產 ID | 來源（2026-11-13 HTTP 200） | 用途 |
 | --- | --- | --- |
@@ -42,7 +42,7 @@
 
 首輪原型瀏覽器檢查：桌機 1440×1000／手機 390×844、三語、四圖示、3000ms 間隔、Esc 焦點歸還、反向循環、暫停、低動態、桌機無 JS 通過。腳本位於 `output/playwright/check_recommended_design.cjs`；Playwright CLI 長時間無回應後沿用已安裝 Playwright 直接執行瀏覽器檢核，沒有新增套件依賴。上述畫面問題由實際圖片檢視發現，修正後須重驗。
 
-## PM 最終覆蓋檢查
+## 歷史：v1.1 PM 覆蓋檢查
 
 PM 角色／2026-11-13；需求 v1.1、HTML v1.1；結果 `passed`，可供使用者確認。HTML SHA256：`6B78D49F1F1E850DF28A1E85BB6C51777B3BF2B8438BD295D3FB725F511BAA86`；CSS：`01D4964941DC0A9186DD5B4C8BD6CCE936FC7E7A85FC8EBC451161399FB3E7CF`；JS：`001778F9A5910A57495906A9B97D509ECB1022CAC8B2D2E6FD8F6D068F4A09A3`。
 
@@ -70,3 +70,12 @@ v1.2 保持 Header 位於支援資訊右方，移除三語播放／暫停按鈕�
 此版已由使用者明確指定並授權直接實作。既有 v1.1 的「awaiting-user-confirmation」紀錄只作歷史，不再是未決事項。RT-S2 美感調整累計 2 次（第 2 次為使用者指定移除控制）；RT-S1 累計 2 次。首個原型的播放狀態及後續按鈕修正已由 v1.2 取代，不能作正式需求。
 
 `baseline.css`／`baseline.js` 保存實作前網站基線，供設計獨立運作，避免正式共用 JS 更新後在預覽重複初始化。其資產 URL 已換成對同一組正式圖片的相對位置；不改原畫面。生產頁面不得引用這兩個設計檔案。
+
+
+## 正式產品完工與 QA
+
+2026-11-13 正式產品已整合至八個 HTML、assets/css/site.css 與 assets/js/site.js，沒有引用 docs 原型。驗收紀錄：`../../2026-11-13-recommended-tools-validation.md`；正式證據與目前設計雜湊：`product-validation/`。
+
+設計師已按 impeccable／Taste 對照正式畫面，QA 執行完整相關路徑；RT1–RT7 通過，Chrome／Edge／WebKit 共 144 組，本機 14 項既有測試與發布檢查通過。修正英文雙列 Header 的錨點留白，標題 top 由 95.5px 改為 149.5px，避開 129px Header；同一留白同步設計 CSS。RT-S1 累計三次（含本次必要修正），RT-S2 累計兩次，停止額外美感調整。
+
+原 v1.1 的等待確認與播放／暫停控制只屬歷史。本次確認與發布權限完整沿用使用者最後的明確指令；沒有待使用者決定事項。

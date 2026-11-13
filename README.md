@@ -32,4 +32,8 @@ The first command validates the site. The second is the GitHub Pages release gat
 
 ## Content sources
 
+The shared header includes recommended tools after Support. Every public page also has a footer recommendation carousel with local site icons, descriptions in Traditional Chinese, Simplified Chinese, and English, and a three-second interval. Visitors can use the previous/next buttons or indicators; hovering, keyboard focus, background tabs, and reduced-motion preferences suspend automatic switching. No play/pause buttons or website-detection messages are shown.
+
+The root `ads.txt` contains the Google publisher authorization record supplied by the site owner and is served at `https://www.desktoppetstudio.com/ads.txt`.
+
 The copy describes the current local Google Calendar integration: optional read-only event sync through the system browser, local reminder creation, and a token protected on Windows with DPAPI. The site also documents custom character workflows and the workshop-compatible JSON manifest. Review the content against the released application before every public deployment.

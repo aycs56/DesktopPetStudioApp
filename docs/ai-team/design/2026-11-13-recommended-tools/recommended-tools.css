@@ -42,7 +42,7 @@
 .tools-dots button::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #668b84; }
 .tools-dots button[aria-current='true']::after { width: 24px; border-radius: 4px; background: var(--teal-deep); }
 .tools-position { padding-inline: 8px; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-@media (min-width: 1241px) and (max-width: 1560px) { html[lang='en'] .site-header { grid-template-columns: auto 1fr; } html[lang='en'] .header-actions { grid-column: 2; grid-row: 1; justify-self: end; } html[lang='en'] .main-nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; } }
+@media (min-width: 1241px) and (max-width: 1560px) { html[lang='en'] .site-header { grid-template-columns: auto 1fr; } html[lang='en'] .header-actions { grid-column: 2; grid-row: 1; justify-self: end; } html[lang='en'] .main-nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; } html[lang='en'] main [id] { scroll-margin-top: 150px; } }
 @media (max-width: 1240px) {
   .site-header { grid-template-columns: 1fr auto; gap: 12px; }
   .menu-toggle { display: block; }

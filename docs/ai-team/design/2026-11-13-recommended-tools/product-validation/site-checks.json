@@ -1,0 +1,64 @@
+{
+  "base": "http://127.0.0.1:4187/",
+  "browsers": [
+    {
+      "engine": "chrome",
+      "status": "pass",
+      "cases": 48,
+      "errors": []
+    },
+    {
+      "engine": "msedge",
+      "status": "pass",
+      "cases": 48,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "status": "unavailable",
+      "reason": "browserType.launch: Executable doesn't exist at C:\\Users\\User\\AppData\\Local\\ms-playwright\\webkit-2203\\Playwright.exe\n╔═════════════════════════════════════════════════════════════════════════╗\n║ Looks like Playwright Test or Playwright was just installed or updated. ║\n║ Please run the following command to download new browsers:              ║\n║                                                                         ║\n║     npx playwright install                                              ║\n║                                                                         ║\n║ <3 Playwright Team                                                      ║\n╚═════════════════════════════════════════════════════════════════════════╝"
+    }
+  ],
+  "popups": [
+    {
+      "name": "REROLL Overwatch 2",
+      "url": "https://ow2.desktoppetstudio.com/",
+      "status": "pass"
+    },
+    {
+      "name": "R6 REROLL",
+      "url": "https://r6.desktoppetstudio.com/zh-tw/",
+      "status": "pass"
+    },
+    {
+      "name": "AutoKey",
+      "url": "https://autokey.desktoppetstudio.com/",
+      "status": "pass"
+    },
+    {
+      "name": "Game Translation",
+      "url": "https://gametranslation.desktoppetstudio.com/zh-Hant/",
+      "status": "pass"
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "design",
+      "width": 1440,
+      "height": 505,
+      "cardWidth": 812,
+      "cardHeight": 220,
+      "titleSize": "23.2px",
+      "background": "rgb(232, 244, 240)"
+    },
+    {
+      "label": "product",
+      "width": 1440,
+      "height": 505,
+      "cardWidth": 812,
+      "cardHeight": 220,
+      "titleSize": "23.2px",
+      "background": "rgb(232, 244, 240)"
+    }
+  ]
+}

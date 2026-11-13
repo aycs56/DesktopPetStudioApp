@@ -1,0 +1,89 @@
+{
+  "status": "pass",
+  "scope": "Recommended tools v1.2: no playback controls",
+  "intervals": [
+    {
+      "time": 3526.2000000476837,
+      "tool": "r6"
+    },
+    {
+      "time": 6526,
+      "tool": "autokey"
+    }
+  ],
+  "localized": [
+    {
+      "lang": "zh-Hant",
+      "description": "自選英雄池，隨機抽出英雄與特殊能力；一個人挑戰，或揪隊友試試不一樣的陣容。"
+    },
+    {
+      "lang": "zh-Hans",
+      "description": "自选英雄池，随机抽出英雄与特殊能力；独自挑战，或和队友试试不一样的阵容。"
+    },
+    {
+      "lang": "en",
+      "description": "Choose your hero pool, then roll heroes and perks for a solo challenge or a new team lineup."
+    }
+  ],
+  "assets": [
+    {
+      "src": "assets/images/recommended-tools/ow2.svg",
+      "loaded": true
+    },
+    {
+      "src": "assets/images/recommended-tools/r6.svg",
+      "loaded": true
+    },
+    {
+      "src": "assets/images/recommended-tools/autokey.svg",
+      "loaded": true
+    },
+    {
+      "src": "assets/images/recommended-tools/game-translation.png",
+      "loaded": true
+    },
+    {
+      "src": "assets/images/recommended-tools/ow2.svg",
+      "loaded": true
+    },
+    {
+      "src": "assets/images/recommended-tools/r6.svg",
+      "loaded": true
+    },
+    {
+      "src": "assets/images/recommended-tools/autokey.svg",
+      "loaded": true
+    },
+    {
+      "src": "assets/images/recommended-tools/game-translation.png",
+      "loaded": true
+    }
+  ],
+  "controlSizes": [
+    {
+      "width": 44,
+      "height": 44
+    },
+    {
+      "width": 44,
+      "height": 44
+    },
+    {
+      "width": 44,
+      "height": 44
+    },
+    {
+      "width": 44,
+      "height": 44
+    },
+    {
+      "width": 44,
+      "height": 44
+    },
+    {
+      "width": 44,
+      "height": 44
+    }
+  ],
+  "errors": []
+}
