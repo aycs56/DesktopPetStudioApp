@@ -18,7 +18,14 @@ class WorkshopShowcaseTests(unittest.TestCase):
         self.assertIn("https://steamcommunity.com/app/5069160/workshop/", html)
         script = (ROOT / "assets/js/workshop.js").read_text(encoding="utf-8")
         pets, _ = json.JSONDecoder().raw_decode(script.split("const pets = ", 1)[1])
-        self.assertEqual(len(pets), 10)
+        self.assertEqual(len(pets), 12)
+        self.assertEqual([pet["names"][0] for pet in pets[-2:]], ["午夜紅線", "月夜守密人"])
+        self.assertIn(pets[10]["url"], html)
+        self.assertEqual(html.count('class="ws-pick" aria-pressed="true"'), 1)
+        self.assertIn("首波十款", html)
+        for pet in pets[-2:]:
+            self.assertIn(pet["names"][0], home)
+            self.assertIn(pet["names"][0], html)
         self.assertEqual(html.count('class="ws-pick"'), len(pets))
         self.assertEqual(len({pet["url"] for pet in pets}), len(pets))
         for i, pet in enumerate(pets, 1):

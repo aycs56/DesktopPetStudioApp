@@ -202,6 +202,46 @@
       "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3858599344",
       "key": "10",
       "bg": "#f4dfd3"
+    },
+    {
+      "names": [
+        "午夜紅線",
+        "午夜红线",
+        "Midnight Thread"
+      ],
+      "actions": [
+        "紅線繫心",
+        "红线系心",
+        "Heartstring"
+      ],
+      "lines": [
+        "紅線的另一頭？你低頭看看。",
+        "红线的另一头？你低头看看。",
+        "The other end of the red thread? Look down."
+      ],
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3858630379",
+      "key": "11",
+      "bg": "#f8d8e2"
+    },
+    {
+      "names": [
+        "月夜守密人",
+        "月夜守密人",
+        "Moonlit Keeper"
+      ],
+      "actions": [
+        "月光心鎖",
+        "月光心锁",
+        "Moonlit Lock"
+      ],
+      "lines": [
+        "喀噠。你聽，這把鎖只認你。",
+        "咔哒。你听，这把锁只认你。",
+        "Click. Hear that? This lock only opens for you."
+      ],
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3858630679",
+      "key": "12",
+      "bg": "#d7e5fc"
     }
   ];
   const lang = () => ({"zh-Hant":0, "zh-CN":1, en:2})[document.documentElement.lang] ?? 0;
@@ -209,19 +249,19 @@
   {
     "steam": "前往 Steam 作品頁",
     "replay": "重播動作",
-    "watch": "看十款桌寵的招牌動作",
+    "watch": "看首波十款桌寵的招牌動作",
     "gallery": "點選角色看動畫"
   },
   {
     "steam": "前往 Steam 作品页",
     "replay": "重播动作",
-    "watch": "看十款桌宠的招牌动作",
+    "watch": "看首批十款桌宠的招牌动作",
     "gallery": "点击角色看动画"
   },
   {
     "steam": "View item on Steam",
     "replay": "Replay move",
-    "watch": "Watch all ten signature moves",
+    "watch": "Watch the first ten pets in action",
     "gallery": "Select a pet to see its move"
   }
 ];
@@ -232,7 +272,7 @@
   const link = stage.querySelector("a");
   const replay = stage.querySelector("button");
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let current = 0;
+  let current = Math.max(0, buttons.findIndex(btn => btn.getAttribute("aria-pressed") === "true"));
   let timer;
   let run = 0;
   function play(requested = false) {

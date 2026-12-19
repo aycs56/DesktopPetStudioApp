@@ -364,6 +364,7 @@
   }
 
   function setupPageTools() {
+    const gallery = document.getElementById("ws-gallery");
     const header = document.querySelector(".site-header");
     const footer = document.querySelector(".site-footer");
     const button = document.createElement("button");
@@ -394,7 +395,12 @@
       const maximumOffset = Math.max(0, viewportHeight - button.offsetHeight - 18);
       const fitsAboveFooter = offset <= maximumOffset;
       button.style.setProperty("--back-to-top-offset", Math.min(offset, maximumOffset) + "px");
-      button.classList.toggle("is-visible", shouldShow && fitsAboveFooter);
+      const area = gallery?.getBoundingClientRect();
+      const bottom = viewportHeight - offset;
+      const coversGallery = area && area.left < button.offsetLeft + button.offsetWidth &&
+        bottom >= area.top && bottom - button.offsetHeight <= area.bottom;
+      button.classList.toggle("is-visible", shouldShow && fitsAboveFooter && !coversGallery);
+      button.inert = Boolean(coversGallery);
     };
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
