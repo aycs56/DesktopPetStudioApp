@@ -1,13 +1,13 @@
 # Desktop Pet Studio Workshop JSON Creator Guide
 
-Version: v1.3.0
-Applies to: v1.3.0 pet, pose and care JSON packages, plus the separate PetFX effect-sharing workflow.
+Version: v1.3.1
+Applies to: v1.3.1 pet, pose and care JSON packages, plus the separate PetFX effect-sharing workflow.
 
-Updated: 2026-10-28. The application version is v1.3.0; pet, pose and care manifests still use `schema_version: 1`.
+Updated: 2026-12-19. The application version is v1.3.1; pet, pose and care manifests still use `schema_version: 1`.
 
 ## Pet Collection, Menu Names, and Covers
 
-In v1.3.0, add pet packages to your collection, set menu names and covers, then preview before confirming use. Collections are stored in the current player folder; a successful local save does not mean Steam Cloud has finished syncing.
+In v1.3.1, add pet packages to your collection, set menu names and covers, then preview before confirming use. Collections are stored in the current player folder; a successful local save does not mean Steam Cloud has finished syncing.
 
 A full-pet package's `title` supplies its collection and Workshop menu name without changing `pet_config.json`'s `pet_name`. Older packages fall back to `name` or the folder name; standalone JSON uses `pet_name` or its filename. The optional `"cover_path": "cover.png"` must be relative to the package and remain inside it. Absolute paths and paths outside the package are not accepted. Missing or invalid covers use a placeholder; older packages remain usable.
 
@@ -23,9 +23,18 @@ When packaging, you can choose to add the result to My collection. The app saves
 
 ## Publishing to Steam Workshop
 
-After building a package, open **Workshop > Creator Center** in Desktop Pet Studio. Choose **Package Current Pet** or **Package Selected Pose**, then choose **Publish to Steam Workshop**. The publish dialog asks for the complete package folder, a Steam preview image, title, description, tags, and visibility. It uploads the entire folder, so keep the JSON, images, and WAV files inside the package. The Steam preview image must be smaller than 1 MB; otherwise Steam rejects the submission.
+### Share your first pet without writing JSON
 
-After a successful upload, Desktop Pet Studio opens the Steam item page. Follow Steam's prompts to accept the Workshop contributor agreement and confirm the item visibility. The app also writes the Steam item ID to `steam_published_file_id` in the manifest; selecting the same folder next time updates the existing item instead of creating another one. After players subscribe on Steam, Desktop Pet Studio reads the same JSON package format from Steam's installed item folder.
+1. Back up your current pet. Start with a clean creator profile and artwork you have permission to share. Keep one pose per folder. Use ordered PNG frames directly or prepare a transparent 3 × 2 sheet.
+2. In the pose editor, choose **Crop grid image**. For a six-frame sheet, set **Frame count** to 6 and use **Build even grid** if detection is wrong. Check the order from left to right, top row first. Align the feet, leave transparent margins, export the PNGs, choose **Use exported frames**, save and preview.
+3. Both built-in and custom poses accept dialogue, one line per alternative. The pet picks a line from that pose's `bubble_texts` at the configured `bubble_interval_sec`. For a full pet replace idle, walk, drag, fall, top, left, right and focus. Add a custom pose for a special move.
+4. In **Creator Workshop**, use **Package a pose** for one action or **Package current pet** for the whole character. Choose a fresh output folder. Pets do not need a WebEffects template. Packaging only creates a local copy.
+5. Use **Choose and scan Workshop folder** to test that copy. Preview a full pet and add it to your collection before switching. Use **Import selected item(s)** for a pose, then play it from the context menu. Check frames, sound and dialogue. Review personal reminders and text in the source profile before packaging for others.
+6. Launch the app through Steam. Choose **Publish or update Steam Workshop item**, then the folder directly containing `desktop_pet_studio_workshop.json`. The entire folder will be shared. Select a PNG or JPG preview under 1 MB, such as a suitable `cover.png`. Add title, description, tags and visibility. Leave the existing ID blank for a new item. Confirm publishing rights. Complete any agreement requested on Steam yourself.
+7. Have another player subscribe via the item page, wait for the download, open the Workshop in the app and test the pet or pose. Refresh subscriptions manually if the list is out of date. If the item is missing, check visibility, agreements, moderation and whether the game's Workshop is open to players.
+8. Keep the ID and package. When updating, select the original folder and check `steam_published_file_id`. For a repackaged copy enter your own original ID. If the result is unclear check your Steam items before trying again.
+
+In v1.3.1, add `bubble_texts_i18n` to a pose to match dialogue to the interface language. Older versions and missing translations fall back to the original `bubble_texts`. Use the field inside `pose` for a single pose or on each standard or custom pose in `pet_config.json` for a full pet. Provide a list of lines per language code. Import the package, change the interface language and replay the same pose to check.
 
 ## Automatic Scale and Mirror Frames
 
@@ -46,6 +55,10 @@ MyPosePack/
   assets/
     frame_01.png
     frame_02.png
+    frame_03.png
+    frame_04.png
+    frame_05.png
+    frame_06.png
     wave.wav
 ```
 
@@ -59,6 +72,10 @@ WorkshopLibrary/
   assets/
     frame_01.png
     frame_02.png
+    frame_03.png
+    frame_04.png
+    frame_05.png
+    frame_06.png
     wave.wav
 ```
 
@@ -90,6 +107,18 @@ In this layout, `assets/frame_01.png` is resolved relative to the JSON file. If 
     "hotkey": "",
     "hotkey_enabled": true,
     "bubble_texts": ["Hi, I am here!", "Let's do our best today."],
+    "bubble_texts_i18n": {
+      "zh": ["嗨，我在這裡！", "今天也一起加油"],
+      "zh_cn": ["嗨，我在这里！", "今天也一起加油"],
+      "en": ["Hi, I am here!", "Let's do our best today."],
+      "ja": ["やあ、ここだよ！", "今日も一緒に頑張ろう。"],
+      "fr": ["Coucou, je suis là !", "On fait de notre mieux aujourd’hui !"],
+      "de": ["Hallo, hier bin ich!", "Geben wir heute unser Bestes!"],
+      "es": ["¡Hola, aquí estoy!", "¡Hoy daremos lo mejor de nosotros!"],
+      "ru": ["Привет, я здесь!", "Давай сегодня постараемся!"],
+      "pt": ["Oi, estou aqui!", "Vamos dar o nosso melhor hoje!"],
+      "ko": ["안녕, 나 여기 있어!", "오늘도 같이 힘내자!"]
+    },
     "bubble_interval_sec": 20,
     "enabled": true,
     "live_mode_disabled": false,
@@ -206,6 +235,7 @@ Notes:
 | `hotkey` | string | `""` | Optional suggested hotkey, such as `F6` or `Ctrl+Alt+K`. Players can change it. |
 | `hotkey_enabled` | boolean | `true` | Whether the suggested pose hotkey starts enabled. |
 | `bubble_texts` | array | `[]` | Bubble text lines for this pose. The app chooses one randomly. |
+| `bubble_texts_i18n` | object | `{}` | In v1.3.1, add `bubble_texts_i18n` to a pose to match dialogue to the interface language. Older versions and missing translations fall back to the original `bubble_texts`. Use the field inside `pose` for a single pose or on each standard or custom pose in `pet_config.json` for a full pet. Provide a list of lines per language code. Import the package, change the interface language and replay the same pose to check. |
 | `bubble_interval_sec` | number | `45` | Auto bubble interval in seconds, minimum `1`. |
 | `enabled` | boolean | `true` | Whether the pose starts enabled after import. |
 | `live_mode_disabled` | boolean | `false` | Stored inverse of the UI's Live mode display switch. With OBS dedicated capture on, `false` displays and plays this pose while `true` hides it; when OBS capture is off, only `enabled` controls playback. |

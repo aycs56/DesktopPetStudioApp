@@ -1,13 +1,13 @@
 # Desktop Pet Studio 工作坊 JSON 创作者指南
 
-版本：v1.3.0
-适用内容：v1.3.0 的桌宠、姿势、养成 JSON 包，以及独立的 PetFX 特效分享流程。
+版本：v1.3.1
+适用内容：v1.3.1 的桌宠、姿势、养成 JSON 包，以及独立的 PetFX 特效分享流程。
 
-更新日期：2026-10-28。程序版本为 v1.3.0；桌宠／姿势／养成 manifest 的 `schema_version` 仍为 `1`。
+更新日期：2026-12-19。程序版本为 v1.3.1；桌宠／姿势／养成 manifest 的 `schema_version` 仍为 `1`。
 
 ## 桌宠收藏、菜单名称与封面
 
-v1.3.0 可将桌宠包加入收藏，设置菜单名称与封面，先预览再确认使用。收藏保存在当前玩家文件夹；本地保存完成不代表 Steam Cloud 已同步。
+v1.3.1 可将桌宠包加入收藏，设置菜单名称与封面，先预览再确认使用。收藏保存在当前玩家文件夹；本地保存完成不代表 Steam Cloud 已同步。
 
 完整桌宠包的 `title` 是收藏与工作坊菜单显示名称，不会修改 `pet_config.json` 中的 `pet_name`。未提供时按已有 `name`／文件夹名称显示；独立 JSON 使用 `pet_name`／文件名。可填写 `"cover_path": "cover.png"`，必须是包内相对路径，不可使用绝对路径或访问包外文件。没有有效封面时显示占位图，旧包仍可使用。
 
@@ -23,9 +23,18 @@ Cloud 容量已知不足时，无法新增收藏。若容量或文件数上限�
 
 ## Steam 工作坊发布流程
 
-建立好包後，创作者可在程式的 **工作坊 > 创作者中心** 依序选择「打包目前桌宠」或「打包目前选取姿势」，再选择「发布至 Steam 工作坊」。发布视窗会要求选取完整作品资料夹、Steam 封面图、名称、介绍、标签与可见度，并上传整个资料夹，因此 JSON、图片和 WAV 音效都必须留在包内。Steam 封面预览图必须小于 1 MB；否则 Steam 会拒绝这次提交。
+### 第一次分享桌宠，无需手写 JSON
 
-发布成功後程式会开启 Steam 作品页。请依 Steam 显示内容接受 Workshop 创作者协议，并确认作品可见度。程式也会把 Steam 作品 ID 写入 manifest 的 `steam_published_file_id`；下次选择同一个资料夹发布时，会更新原本作品，不会另外建立新作品。玩家在 Steam 订阅後，桌宠会从 Steam 安装资料夹读取相同 JSON 格式的内容。
+1. 先备份当前桌宠，使用干净的创作存档。准备自己绘制或有权分享的透明 PNG。每个动作单独一个文件夹，可直接选取按顺序命名的帧，也可用一张 3 × 2 六格图。
+2. 在姿势编辑器打开「宫格图片裁剪」。如果识别不准，将帧数设为 6，点「建立均匀网格」。从左到右、先上后下检查边界，给角色留出透明边距并对齐脚底。导出 PNG 后点「使用已导出的帧」，保存并预览。
+3. 预设和自定义姿势均可填写气泡台词，每行一句。程序按 `bubble_interval_sec` 设定的间隔从当前动作的 `bubble_texts` 随机选一句。完整桌宠请替换待机、行走、拖动、下落、上沿、左沿、右沿和专注。招牌动作可用自定义姿势。
+4. 在「创作者工作坊」选择「打包姿势」分享一个动作，或用「打包当前桌宠」分享整个角色。输出到新文件夹，设置名称和封面。无需 WebEffects 模板，打包后仅保存在本地。
+5. 选择并扫描创意工坊文件夹。完整桌宠可先预览并加入收藏，确定后再切换。单个姿势用 **导入所选项目**，之后从右键菜单播放。检查帧序、音效和台词，并在打包前移除私人提醒和文字。
+6. 从 Steam 启动程序，选择「发布或更新 Steam 创意工坊项目」。选择直接包含 `desktop_pet_studio_workshop.json` 的文件夹，整个文件夹都会上传。选择小于 1 MB 的 PNG 或 JPG 预览图，可用符合要求的 `cover.png`。填写标题、介绍、标签和可见性。新作留空已有 ID，确认有权发布后提交。如需同意协议，请作者本人前往 Steam 处理。
+7. 请另一位玩家打开作品链接，订阅并等下载完成，回到程序打开创意工坊。如果列表未更新，手动刷新 Steam 订阅，再按第 5 步试用。如看不到，检查可见性、协议、审核及游戏创意工坊是否开放。
+8. 保留作品 ID 和文件夹。更新时重新选择原文件夹并核对 `steam_published_file_id`。重新打包时填回自己原作品的 ID。结果不明时请先检查已发布作品，避免重复创建。
+
+从 v1.3.1 起，可在每个动作中添加 `bubble_texts_i18n`，让台词跟随界面语言切换。没有对应翻译或版本较旧时，会显示 `bubble_texts` 的原文。 单个姿势放在 `pose` 内，完整桌宠在 `pet_config.json` 的默认或自定义动作内设置。每个语言代码对应一组台词。打包后重新导入，切换界面语言并播放同一动作核对。
 
 ## 自动生成倍率与镜像素材
 
@@ -46,6 +55,10 @@ MyPosePack/
   assets/
     frame_01.png
     frame_02.png
+    frame_03.png
+    frame_04.png
+    frame_05.png
+    frame_06.png
     wave.wav
 ```
 
@@ -59,6 +72,10 @@ WorkshopLibrary/
   assets/
     frame_01.png
     frame_02.png
+    frame_03.png
+    frame_04.png
+    frame_05.png
+    frame_06.png
     wave.wav
 ```
 
@@ -90,6 +107,18 @@ WorkshopLibrary/
     "hotkey": "",
     "hotkey_enabled": true,
     "bubble_texts": ["嗨，我在这里！", "今天也一起加油"],
+    "bubble_texts_i18n": {
+      "zh": ["嗨，我在這裡！", "今天也一起加油"],
+      "zh_cn": ["嗨，我在这里！", "今天也一起加油"],
+      "en": ["Hi, I am here!", "Let's do our best today."],
+      "ja": ["やあ、ここだよ！", "今日も一緒に頑張ろう。"],
+      "fr": ["Coucou, je suis là !", "On fait de notre mieux aujourd’hui !"],
+      "de": ["Hallo, hier bin ich!", "Geben wir heute unser Bestes!"],
+      "es": ["¡Hola, aquí estoy!", "¡Hoy daremos lo mejor de nosotros!"],
+      "ru": ["Привет, я здесь!", "Давай сегодня постараемся!"],
+      "pt": ["Oi, estou aqui!", "Vamos dar o nosso melhor hoje!"],
+      "ko": ["안녕, 나 여기 있어!", "오늘도 같이 힘내자!"]
+    },
     "bubble_interval_sec": 20,
     "enabled": true,
     "live_mode_disabled": false,
@@ -206,6 +235,7 @@ WorkshopLibrary/
 | `hotkey` | string | `""` | 可提供建议快捷键，例如 `F6` 或 `Ctrl+Alt+K`。玩家仍可自行修改。 |
 | `hotkey_enabled` | boolean | `true` | 是否启用该姿势快捷键。 |
 | `bubble_texts` | array | `[]` | 此姿势可能显示的气泡文字，系统会随机挑选。 |
+| `bubble_texts_i18n` | object | `{}` | 从 v1.3.1 起，可在每个动作中添加 `bubble_texts_i18n`，让台词跟随界面语言切换。没有对应翻译或版本较旧时，会显示 `bubble_texts` 的原文。 单个姿势放在 `pose` 内，完整桌宠在 `pet_config.json` 的默认或自定义动作内设置。每个语言代码对应一组台词。打包后重新导入，切换界面语言并播放同一动作核对。 |
 | `bubble_interval_sec` | number | `45` | 气泡自动出现间隔秒数，最小 `1`。 |
 | `enabled` | boolean | `true` | 汇入後是否预设启用。 |
 | `live_mode_disabled` | boolean | `false` | 储存用的反向栏位，对应 UI 的「直播模式显示」。开启 OBS 专用撷取时，`false` 代表显示并可播放，`true` 代表不显示；关闭 OBS 专用撷取後，仍只依 `enabled` 决定是否播放。 |

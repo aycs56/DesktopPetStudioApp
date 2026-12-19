@@ -1,13 +1,13 @@
 # Desktop Pet Studio 工作坊 JSON 創作者指南
 
-版本：v1.3.0
-適用內容：v1.3.0 的桌寵、姿勢、養成 JSON 包，以及獨立的 PetFX 特效分享流程。
+版本：v1.3.1
+適用內容：v1.3.1 的桌寵、姿勢、養成 JSON 包，以及獨立的 PetFX 特效分享流程。
 
-更新日期：2026-10-28。程式版本為 v1.3.0；桌寵／姿勢／養成 manifest 的 `schema_version` 仍為 `1`。
+更新日期：2026-12-19。程式版本為 v1.3.1；桌寵／姿勢／養成 manifest 的 `schema_version` 仍為 `1`。
 
 ## 桌寵收藏、選單名稱與封面
 
-v1.3.0 可將桌寵包加入收藏，設定選單名稱與封面，先預覽再確認使用。收藏儲存在目前玩家資料夾；本機儲存完成不代表 Steam Cloud 已同步。
+v1.3.1 可將桌寵包加入收藏，設定選單名稱與封面，先預覽再確認使用。收藏儲存在目前玩家資料夾；本機儲存完成不代表 Steam Cloud 已同步。
 
 完整桌寵包的 `title` 是收藏與工作坊選單顯示名稱，不會改寫 `pet_config.json` 的 `pet_name`。未提供時依既有 `name`／資料夾名稱顯示；單獨 JSON 使用 `pet_name`／檔名。可選填 `"cover_path": "cover.png"`，路徑必須相對於包內，不可指向包外或使用絕對路徑。沒有有效封面時顯示占位圖，舊包仍可使用。
 
@@ -23,9 +23,18 @@ Cloud 容量已知不足時，無法新增收藏。若容量或檔案數上限�
 
 ## Steam 工作坊發布流程
 
-建立好包後，創作者可在程式的 **工作坊 > 創作者中心** 依序選擇「打包目前桌寵」或「打包目前選取姿勢」，再選擇「發布至 Steam 工作坊」。發布視窗會要求選取完整作品資料夾、Steam 封面圖、名稱、介紹、標籤與可見度，並上傳整個資料夾，因此 JSON、圖片和 WAV 音效都必須留在包內。Steam 封面預覽圖必須小於 1 MB；否則 Steam 會拒絕這次提交。
+### 第一次分享桌寵，不必手寫 JSON
 
-發布成功後程式會開啟 Steam 作品頁。請依 Steam 顯示內容接受 Workshop 創作者協議，並確認作品可見度。程式也會把 Steam 作品 ID 寫入 manifest 的 `steam_published_file_id`；下次選擇同一個資料夾發布時，會更新原本作品，不會另外建立新作品。玩家在 Steam 訂閱後，桌寵會從 Steam 安裝資料夾讀取相同 JSON 格式的內容。
+1. **先試一個動作。** 備份目前桌寵，改用乾淨的創作存檔。準備自己繪製或有權分享的透明 PNG。可以直接選一組依序命名的單張圖，或用一張 3 × 2 六格圖。每個動作用獨立資料夾，避免混入母稿。
+2. **切圖並預覽。** 在姿勢編輯器開啟「宮格圖片裁切」，選圖後檢查框數。若框線不對，將「影格數量」設為 6，按「建立平均網格」。依左至右、上至下調整，保留透明邊，讓腳底對齊。按「匯出 PNG 影格」，接著選「使用已匯出的影格」，儲存再預覽。已有單張圖可略過裁切。
+3. **讓角色說話。** 預設與自訂姿勢都能填氣泡台詞，每行一句，依角色與動作分開寫。程式從該動作的 `bubble_texts` 隨機選一句，依 `bubble_interval_sec` 控制間隔。完整角色要逐一替換待機、走路、拖曳、落下、上緣、左緣、右緣和專注。需要招牌動作時再新增自訂姿勢。
+4. **建立作品。** 進入「創作者工作坊」，只分享一個動作用「封裝姿勢」，整隻角色用「打包目前桌寵」。輸出到新資料夾，設定作品名稱及封面。桌寵和姿勢不需要 WebEffects 範本。封裝完成只會存到本機。
+5. **先試裝。** 按「選擇並掃描工作坊資料夾」，選剛輸出的作品資料夾。完整桌寵可先按「預覽動態」和「加入我的收藏」，再決定是否套用。單一姿勢用**匯入所選項目**後從右鍵選單播放。檢查順序、台詞和音效。完整桌寵包含設定，切換前請備份。若發現個人提醒或私人文字，請在創作副本中移除後重新封裝。
+6. **發布。** 從 Steam 啟動程式，按「發布或更新 Steam 工作坊項目」。選直接含 `desktop_pet_studio_workshop.json` 的資料夾，檢查內部所有檔案都可以分享。另選小於 1 MB 的 PNG 或 JPG 預覽圖，可選合適的 `cover.png`。填入名稱、介紹、標籤及可見度。新作的既有 ID 留空，確認擁有發布權利後送出。若 Steam 要求協議，請作者本人到作品頁處理。
+7. **請另一位玩家驗證。** 傳送作品頁連結，請對方訂閱並等 Steam 下載完成，再回程式開啟工作坊。若清單仍未更新，請按「重新整理 Steam 訂閱」，找到作品後按第 5 步預覽或匯入。作者看得到但對方看不到時，先查作品可見度、協議、審核和遊戲工作坊是否開放，不要重複建件。
+8. **更新原作。** 保留作品 ID 與原始套件。再用選擇資料夾按鈕載入原包，核對既有 ID 和 `steam_published_file_id`。重新封裝到新資料夾時，請核對並填入自己原作品的 ID。送出結果不明時，先到 Steam 查看已發布作品。
+
+v1.3.1 起可在每個動作加入 `bubble_texts_i18n`，讓台詞跟著介面語言切換。沒有對應翻譯或使用舊版時，會顯示 `bubble_texts` 的原文。 單一姿勢放在 `pose` 內，完整桌寵則在 `pet_config.json` 的預設或自訂動作內設定。每個語言代碼對應一組台詞。打包後重新匯入，切換介面語言並播放同一動作核對。
 
 ## 自動產生倍率與鏡像素材
 
@@ -46,6 +55,10 @@ MyPosePack/
   assets/
     frame_01.png
     frame_02.png
+    frame_03.png
+    frame_04.png
+    frame_05.png
+    frame_06.png
     wave.wav
 ```
 
@@ -59,6 +72,10 @@ WorkshopLibrary/
   assets/
     frame_01.png
     frame_02.png
+    frame_03.png
+    frame_04.png
+    frame_05.png
+    frame_06.png
     wave.wav
 ```
 
@@ -90,6 +107,18 @@ WorkshopLibrary/
     "hotkey": "",
     "hotkey_enabled": true,
     "bubble_texts": ["嗨，我在這裡！", "今天也一起加油"],
+    "bubble_texts_i18n": {
+      "zh": ["嗨，我在這裡！", "今天也一起加油"],
+      "zh_cn": ["嗨，我在这里！", "今天也一起加油"],
+      "en": ["Hi, I am here!", "Let's do our best today."],
+      "ja": ["やあ、ここだよ！", "今日も一緒に頑張ろう。"],
+      "fr": ["Coucou, je suis là !", "On fait de notre mieux aujourd’hui !"],
+      "de": ["Hallo, hier bin ich!", "Geben wir heute unser Bestes!"],
+      "es": ["¡Hola, aquí estoy!", "¡Hoy daremos lo mejor de nosotros!"],
+      "ru": ["Привет, я здесь!", "Давай сегодня постараемся!"],
+      "pt": ["Oi, estou aqui!", "Vamos dar o nosso melhor hoje!"],
+      "ko": ["안녕, 나 여기 있어!", "오늘도 같이 힘내자!"]
+    },
     "bubble_interval_sec": 20,
     "enabled": true,
     "live_mode_disabled": false,
@@ -206,6 +235,7 @@ WorkshopLibrary/
 | `hotkey` | string | `""` | 可提供建議快捷鍵，例如 `F6` 或 `Ctrl+Alt+K`。玩家仍可自行修改。 |
 | `hotkey_enabled` | boolean | `true` | 是否啟用該姿勢快捷鍵。 |
 | `bubble_texts` | array | `[]` | 此姿勢可能顯示的氣泡文字，系統會隨機挑選。 |
+| `bubble_texts_i18n` | object | `{}` | v1.3.1 起可在每個動作加入 `bubble_texts_i18n`，讓台詞跟著介面語言切換。沒有對應翻譯或使用舊版時，會顯示 `bubble_texts` 的原文。 單一姿勢放在 `pose` 內，完整桌寵則在 `pet_config.json` 的預設或自訂動作內設定。每個語言代碼對應一組台詞。打包後重新匯入，切換介面語言並播放同一動作核對。 |
 | `bubble_interval_sec` | number | `45` | 氣泡自動出現間隔秒數，最小 `1`。 |
 | `enabled` | boolean | `true` | 匯入後是否預設啟用。 |
 | `live_mode_disabled` | boolean | `false` | 儲存用的反向欄位，對應 UI 的「直播模式顯示」。開啟 OBS 專用擷取時，`false` 代表顯示並可播放，`true` 代表不顯示；關閉 OBS 專用擷取後，仍只依 `enabled` 決定是否播放。 |
