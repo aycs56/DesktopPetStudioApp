@@ -249,19 +249,19 @@
   {
     "steam": "前往 Steam 作品頁",
     "replay": "重播動作",
-    "watch": "看首波十款桌寵的招牌動作",
+    "watch": "看工作坊桌寵的招牌動作",
     "gallery": "點選角色看動畫"
   },
   {
     "steam": "前往 Steam 作品页",
     "replay": "重播动作",
-    "watch": "看首批十款桌宠的招牌动作",
+    "watch": "看创意工坊桌宠的招牌动作",
     "gallery": "点击角色看动画"
   },
   {
     "steam": "View item on Steam",
     "replay": "Replay move",
-    "watch": "Watch the first ten pets in action",
+    "watch": "Watch Workshop pets in action",
     "gallery": "Select a pet to see its move"
   }
 ];
